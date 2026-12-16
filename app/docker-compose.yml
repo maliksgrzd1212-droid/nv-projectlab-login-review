@@ -1,0 +1,10 @@
+# Bu lokal tedris laboratoriyasidir. Portlar YALNIZ 127.0.0.1-e achilir.
+services:
+  insecure:
+    build: .
+    command: ["python", "intern_portal_insecure.py", "--port", "6161"]
+    ports: ["127.0.0.1:6161:6161"]
+  hardened:
+    build: .
+    command: ["python", "intern_portal_hardened.py", "--port", "6162"]
+    ports: ["127.0.0.1:6162:6162"]

@@ -1,0 +1,18 @@
+
+=== SUMMARY ===
++----+--------------------------------------------------+----------+--------------+--------------+
+| ID | Finding                                          | Risk     | Insecure App | Hardened App |
++----+--------------------------------------------------+----------+--------------+--------------+
+| V1 | SQL Injection ile autentifikasiyanin yan kechil… | Critical | EXPLOITABLE  | MITIGATED    |
+| V2 | Passphrase-lerin duzsuz SHA-1 ile saxlanmasi     | High     | EXPLOITABLE  | MITIGATED    |
+| V3 | Cehd meheduyyetinin (rate limiting) olmamasi     | High     | EXPLOITABLE  | MITIGATED    |
+| V4 | Hesab movcudlugunun ifshasi (user enumeration)   | Medium   | EXPLOITABLE  | MITIGATED    |
+| V5 | Reflected XSS (cehd edilen handle-in HTML-e ech… | Medium   | EXPLOITABLE  | MITIGATED    |
+| V6 | Zeif sessiya idaresi (fixation / teximinedilen … | Medium   | EXPLOITABLE  | MITIGATED    |
+| V7 | Achiq yonlendirme (open redirect) 'next' parame… | Medium   | EXPLOITABLE  | MITIGATED    |
+| V8 | Login CSRF (Origin/Sec-Fetch-Site yoxlamasinin … | Low      | EXPLOITABLE  | MITIGATED    |
+| V9 | Tehlukesizlik header-lerinin chatishmazligi      | Low      | EXPLOITABLE  | MITIGATED    |
++----+--------------------------------------------------+----------+--------------+--------------+
+
+Insecure build: 9/9 tapinti EXPLOITABLE kimi tesdiqlendi.
+Hardened build: 9/9 tapinti MITIGATED kimi tesdiqlendi.

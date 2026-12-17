@@ -10,7 +10,7 @@
 | V5 | Reflected XSS (cehd edilen handle-in HTML-e ech… | Medium   | EXPLOITABLE  | MITIGATED    |
 | V6 | Zeif sessiya idaresi (fixation / teximinedilen … | Medium   | EXPLOITABLE  | MITIGATED    |
 | V7 | Achiq yonlendirme (open redirect) 'next' parame… | Medium   | EXPLOITABLE  | MITIGATED    |
-| V8 | Login CSRF (Origin/Sec-Fetch-Site yoxlamasinin … | Low      | EXPLOITABLE  | MITIGATED    |
+| V8 | Login CSRF (Origin yoxlamasinin olmamasi)        | Low      | EXPLOITABLE  | MITIGATED    |
 | V9 | Tehlukesizlik header-lerinin chatishmazligi      | Low      | EXPLOITABLE  | MITIGATED    |
 +----+--------------------------------------------------+----------+--------------+--------------+
 

@@ -83,7 +83,7 @@ def build_app(db_path):
     app = Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"] = 4096
     live_sessions = {}
-    sequence_box = {"next": 7000}   # V5: ardicil, teximinedilen
+    sequence_box = {"next": 7000}   # V6: ardicil, teximinedilen
 
     @app.before_request
     def _guard_host():

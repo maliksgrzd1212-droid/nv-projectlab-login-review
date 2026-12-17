@@ -93,11 +93,12 @@ def probe_v4_enumeration(srv, log):
 
 def probe_v5_reflected_xss(srv, log):
     log.heading("V5  Reflected XSS ('attempted' echo-su)")
-    payload = "<script>alert('nvpl-xss-poc')</script>"
+    # Tek dirnaq V1-deki SQL xetasini (500) yaradardi, ona gore qosha dirnaq
+    payload = '<script>alert("nvpl-xss-poc")</script>'
     reply = srv.attempt_login(payload, "whatever-wrong")
     log.write(reply.as_transcript())
     log.assert_case("V5", "Cavab govdesinde payload ESCAPE OLUNMAMISH (ICRA oluna bilen) shekilde var",
-                    payload in reply.text)
+                    reply.status == 401 and payload in reply.text)
 
 
 def probe_v6_session_weakness(srv, log):

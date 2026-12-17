@@ -41,7 +41,7 @@ CATALOG = [
      "cvss_score": 6.1, "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
      "owasp": "A01:2021 Broken Access Control", "remedy_file": "fixes/v7_open_redirect.py",
      "fix_id": "FIX-7"},
-    {"id": "V8", "title": "Login CSRF (Origin/Sec-Fetch-Site yoxlamasinin olmamasi)",
+    {"id": "V8", "title": "Login CSRF (Origin yoxlamasinin olmamasi)",
      "location": "POST /portal/login -- 'Origin' basligi yoxlanilmir", "cwe": "CWE-352",
      "severity": "Low", "cvss_score": 3.1,
      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",

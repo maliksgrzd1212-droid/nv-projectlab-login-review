@@ -1,12 +1,12 @@
 NVPL Login Audit -- HARDENED build yoxlamasi
-Tarix: 2026-12-16 21:47:38 +0400
+Tarix: 2026-12-17 17:50:26 +0400
 Hedef dairesi: yalniz 127.0.0.1 / localhost (lokal lab)
 
 --------------------------------------------------------------------------
 V1 / FIX-1  SQL Injection artiq ishlemir
 --------------------------------------------------------------------------
 > POST /portal/login HTTP/1.1
-> Host: 127.0.0.1:50658
+> Host: 127.0.0.1:49717
 > Content-Type: application/x-www-form-urlencoded
 >
 > handle=nobody%27+UNION+SELECT+%27coordinator%27%2C%27x%27%2C%27coordinator%27+--+&passphrase=x
@@ -17,14 +17,14 @@ V1 / FIX-1  SQL Injection artiq ishlemir
 --------------------------------------------------------------------------
 V2 / FIX-2  Passphrase-ler scrypt (werkzeug.security) ile saxlanilir
 --------------------------------------------------------------------------
-coordinator -> scrypt:32768:8:1$n87bcmJ7JQhEfL2z$a9fc05a8bfd0ad79ffa8979d8003313fb18249c8c9e2e2119d65e98d40d18a91db8d21df2c3a3e8a2d37aca2fd574008545c56b09ff83b249acf0b375335781d
+coordinator -> scrypt:32768:8:1$1XjZ9LJKWxxdV4h5$9f899fa3ca51364980dafa0cf01da1bfa98e4fbae589195ad07ae379029ec1a7fa564c18b09c99d2620db62a851cb0718e33948fe1590c36c7da934c3f540505
 [KECHDI] Hash 'scrypt:' prefiksi ile bashlayir ve her defe fergli duzdur
 
 --------------------------------------------------------------------------
 V3 / FIX-3  Choxolchulu artan gecikme ishleyir (olchulmush suretle)
 --------------------------------------------------------------------------
 10 ardicil sehv cehdin statuslari: [401, 401, 401, 429, 429, 429, 429, 429, 429, 429]
-Olchu: 10 cehd 0.201 saniyede getdi (~49.8 cehd/san); 3 emal olundu (401), 7 throttle edildi (429)
+Olchu: 10 cehd 0.225 saniyede getdi (~44.4 cehd/san); 3 emal olundu (401), 7 throttle edildi (429)
 [KECHDI] Bir nece sehv cehdden sonra 429 (artan gecikme) qaytarilir
 [KECHDI] Yalniz ilk bir nece cehd shifre yoxlamasina chatir (qalani 429 ile kesilir)
 
@@ -37,7 +37,7 @@ V3b  2 sehv passphrase heqiqi intern-i bloklamir
 --------------------------------------------------------------------------
 V3c  Paralel (eyni anda gelen) sorgulara qarshi qoruma (race-condition baglanib)
 --------------------------------------------------------------------------
-8 PARALEL (eyni anda gonderilen) sehv cehdin statuslari: [429, 401, 401, 429, 429, 401, 429, 429]
+8 PARALEL (eyni anda gonderilen) sehv cehdin statuslari: [401, 429, 401, 429, 429, 401, 429, 429]
 Nece cehd heqiqeten shifre yoxlamasina chatdi (401): 3 / 8
 [KECHDI] 8 paralel sorgudan YALNIZ ilk bir neche (GRACE_FAILURES+1) shifre yoxlamasina chatir -- qalani '429 concurrent_request' ile kesilir (oracle/race qorumasi)
 
@@ -51,17 +51,17 @@ Movcud, sehv passphrase -> 'Hesab kodu ve ya passphrase yanlishdir'
 --------------------------------------------------------------------------
 V4b  Cavab vaxti da hesabin movcudlugunu sizdirmir (olchulmush)
 --------------------------------------------------------------------------
-Orta cavab vaxti -- mevcud olmayan hesab: 63.8 ms, mevcud hesab: 63.7 ms (nisbet: 1.00x)
+Orta cavab vaxti -- mevcud olmayan hesab: 67.7 ms, mevcud hesab: 67.8 ms (nisbet: 1.00x)
 [KECHDI] Iki halin orta cavab vaxti arasinda boyuk (>3x) ferq yoxdur (timing-based enumeration yoxdur)
 
 --------------------------------------------------------------------------
 V5 / FIX-5  Reflected XSS baglanib (avtomatik escape)
 --------------------------------------------------------------------------
 > POST /portal/login HTTP/1.1
-> Host: 127.0.0.1:50658
+> Host: 127.0.0.1:49717
 > Content-Type: application/x-www-form-urlencoded
 >
-> handle=%3Cscript%3Ealert%28%27nvpl-xss-poc%27%29%3C%2Fscript%3E&passphrase=whatever-wrong
+> handle=%3Cscript%3Ealert%28%22nvpl-xss-poc%22%29%3C%2Fscript%3E&passphrase=whatever-wrong
 < HTTP/1.1 401
 < [panel bildirishi] Hesab kodu ve ya passphrase yanlishdir
 [KECHDI] Cavab govdesinde payload ESCAPE OLUNMUSH (&lt;script&gt;) shekildedir
@@ -71,14 +71,14 @@ V5 / FIX-5  Reflected XSS baglanib (avtomatik escape)
 V6 / FIX-6  Session fixation ve zeif token baglanib
 --------------------------------------------------------------------------
 > POST /portal/login HTTP/1.1
-> Host: 127.0.0.1:50658
+> Host: 127.0.0.1:49717
 > Content-Type: application/x-www-form-urlencoded
 > Cookie: portal_sid=offsite-planted-session-id
 >
 > handle=mentor.aliyev&passphrase=MentorKey77
 < HTTP/1.1 302
 < Location: /portal/dashboard
-< Set-Cookie: portal_sid=6q60t44b_lO1p-W_vb5N6WM8kYR7WDFq6h0qg6wxCZY; Expires=Thu, 17 Dec 2026 01:47:40 GMT; Max-Age=28800; Secure; HttpOnly; Path=/; SameSite=Strict
+< Set-Cookie: portal_sid=4oe1J82OFlXC22roedsYlU5E3kHZfLmO7qXNUvPcSx8; Expires=Thu, 17 Dec 2026 21:50:28 GMT; Max-Age=28800; Secure; HttpOnly; Path=/; SameSite=Strict
 [KECHDI] Login zamani yeni, >=32 simvollu tesaduf token verilir
 [KECHDI] Hucumchunun oncden ashiladigi sid ile panel achilmir
 [KECHDI] Cookie-de HttpOnly, Secure, SameSite bayraqlarinin hamisi var
@@ -87,33 +87,33 @@ V6 / FIX-6  Session fixation ve zeif token baglanib
 V7 / FIX-7  Achiq yonlendirme baglanib
 --------------------------------------------------------------------------
 > POST /portal/login HTTP/1.1
-> Host: 127.0.0.1:50658
+> Host: 127.0.0.1:49717
 > Content-Type: application/x-www-form-urlencoded
 >
 > handle=intern.07&passphrase=Welcome2024&next=https%3A%2F%2Fexample-offsite.invalid%2Fcollect%3Ffrom%3Dintern-portal
 < HTTP/1.1 302
 < Location: /portal/dashboard
-< Set-Cookie: portal_sid=_lIL9SSofKtLuwC48V25YpqJ1zwaqnmL5hMxP4T5seU; Expires=Thu, 17 Dec 2026 01:47:40 GMT; Max-Age=28800; Secure; HttpOnly; Path=/; SameSite=Strict
+< Set-Cookie: portal_sid=rU6HI5G1u768uLvrlHAPaYLYUwG6tHyoHQzUNgCbLWA; Expires=Thu, 17 Dec 2026 21:50:29 GMT; Max-Age=28800; Secure; HttpOnly; Path=/; SameSite=Strict
 [KECHDI] Xarici 'next' deyeri rədd edilir, defolt dashboard-a yonlenir
 
 --------------------------------------------------------------------------
 V7b  '//evil-host/..' kimi sxemsiz hiyle de rədd edilir
 --------------------------------------------------------------------------
 > POST /portal/login HTTP/1.1
-> Host: 127.0.0.1:50658
+> Host: 127.0.0.1:49717
 > Content-Type: application/x-www-form-urlencoded
 >
 > handle=intern.07&passphrase=Welcome2024&next=%2F%2Fexample-offsite.invalid%2Fevil
 < HTTP/1.1 302
 < Location: /portal/dashboard
-< Set-Cookie: portal_sid=LDnzEqs7ra7qD63K_QyI_yfun0SpPA8wUlKUoxMt6DU; Expires=Thu, 17 Dec 2026 01:47:40 GMT; Max-Age=28800; Secure; HttpOnly; Path=/; SameSite=Strict
+< Set-Cookie: portal_sid=HymkQlEqLAOKocDfkKbty28TtwYAxNUgJU3gJ6S0ogk; Expires=Thu, 17 Dec 2026 21:50:29 GMT; Max-Age=28800; Secure; HttpOnly; Path=/; SameSite=Strict
 [KECHDI] Protokolsuz 'schemeless' hiyle de defolt yola yonlenir
 
 --------------------------------------------------------------------------
 V8 / FIX-8  Login CSRF baglanib (Origin yoxlamasi)
 --------------------------------------------------------------------------
 > POST /portal/login HTTP/1.1
-> Host: 127.0.0.1:50658
+> Host: 127.0.0.1:49717
 > Origin: https://example-offsite.invalid
 > Content-Type: application/x-www-form-urlencoded
 >
@@ -125,7 +125,7 @@ V8 / FIX-8  Login CSRF baglanib (Origin yoxlamasi)
 V9 / FIX-9  Tehlukesizlik basliqlari movcuddur
 --------------------------------------------------------------------------
 > GET /portal/login HTTP/1.1
-> Host: 127.0.0.1:50658
+> Host: 127.0.0.1:49717
 < HTTP/1.1 200
 [KECHDI] X-Frame-Options/X-Content-Type-Options/Cache-Control/Referrer-Policy düzgündür
 [KECHDI] Content-Security-Policy mövcuddur və 'default-src none' ehtiva edir

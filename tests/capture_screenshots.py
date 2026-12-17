@@ -46,7 +46,7 @@ def main():
             snap(page, "shot_02_insecure_sqli_bypass_dashboard.png")
 
             page.goto(base + "/portal/login")
-            page.fill("input[name=handle]", "<b style='color:#c0392b'>XSS PROOF</b>")
+            page.fill("input[name=handle]", '<b style="color:#c0392b">XSS PROOF</b>')
             page.fill("input[name=passphrase]", "whatever-wrong")
             page.click("button")
             page.wait_for_load_state("networkidle")
@@ -72,7 +72,7 @@ def main():
             snap(page, "shot_05_hardened_sqli_rejected.png")
 
             page.goto(base + "/portal/login")
-            page.fill("input[name=handle]", "<b style='color:#c0392b'>XSS PROOF</b>")
+            page.fill("input[name=handle]", '<b style="color:#c0392b">XSS PROOF</b>')
             page.fill("input[name=passphrase]", "whatever-wrong")
             page.click("button")
             page.wait_for_load_state("networkidle")

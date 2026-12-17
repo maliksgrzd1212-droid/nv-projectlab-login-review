@@ -88,7 +88,7 @@
     },
     {
       "id": "V8",
-      "title": "Login CSRF (Origin/Sec-Fetch-Site yoxlamasinin olmamasi)",
+      "title": "Login CSRF (Origin yoxlamasinin olmamasi)",
       "location": "POST /portal/login -- 'Origin' basligi yoxlanilmir",
       "cwe": "CWE-352",
       "severity": "Low",

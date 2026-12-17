@@ -107,7 +107,7 @@ def probe_v4_generic_notice(srv, log):
 
 def probe_v5_xss_blocked(srv, log):
     log.heading("V5 / FIX-5  Reflected XSS baglanib (avtomatik escape)")
-    payload = "<script>alert('nvpl-xss-poc')</script>"
+    payload = '<script>alert("nvpl-xss-poc")</script>'
     reply = srv.attempt_login(payload, "whatever-wrong")
     log.write(reply.as_transcript())
     log.assert_case("V5", "Cavab govdesinde payload ESCAPE OLUNMUSH (&lt;script&gt;) shekildedir",

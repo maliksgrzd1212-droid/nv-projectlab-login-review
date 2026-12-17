@@ -125,17 +125,17 @@ Metriklərin seçimi (vektor) müəllifin qiymətləndirməsidir.
 
 | ID | Zəiflik | Risk | CVSS | OWASP Top 10 (2021) |
 |---|---|---|---|---|
-| V1 | SQL Injection | 🔴 Critical | 9.1 | A03 Injection |
-| V2 | Duzsuz SHA-1 hash | 🟠 High | 7.5 | A02 Cryptographic Failures |
-| V3 | Cəhd limiti yoxdur | 🟠 High | 8.2 | A07 Authentication Failures |
-| V4 | Hesabların aşkarlanması (user enumeration) | 🟡 Medium | 5.3 | A07 Authentication Failures |
-| V5 | Reflected XSS | 🟡 Medium | 6.1 | A03 Injection |
-| V6 | Zəif sessiya idarəsi | 🟡 Medium | 6.8 | A07 Authentication Failures |
-| V7 | Açıq yönləndirmə (open redirect) | 🟡 Medium | 6.1 | A01 Broken Access Control |
-| V8 | Login CSRF | 🟢 Low | 3.1 | A01 Broken Access Control |
-| V9 | Təhlükəsizlik header-ləri yoxdur | 🟢 Low | 3.7 | A05 Security Misconfiguration |
+| V1 | SQL Injection ilə autentifikasiyanın yan keçilməsi | 🔴 Critical | 9.1 | A03 Injection |
+| V2 | Passphrase-lərin duzsuz SHA-1 hash ilə saxlanması | 🟠 High | 7.5 | A02 Cryptographic Failures |
+| V3 | Brute-force / rate-limit qorunmasının olmaması | 🟠 High | 8.2 | A07 Authentication Failures |
+| V4 | İstifadəçi hesablarının aşkarlanması (User Enumeration) | 🟡 Medium | 5.3 | A07 Authentication Failures |
+| V5 | Reflected XSS: istifadəçi daxiletməsinin escape edilməməsi | 🟡 Medium | 6.1 | A03 Injection |
+| V6 | Zəif sessiya idarəsi və cookie bayraqlarının olmaması | 🟡 Medium | 6.8 | A07 Authentication Failures |
+| V7 | Yoxlanılmayan next parametri ilə açıq yönləndirmə (Open Redirect) | 🟡 Medium | 6.1 | A01 Broken Access Control |
+| V8 | Login CSRF (Origin yoxlamasının olmaması) | 🟢 Low | 3.1 | A01 Broken Access Control |
+| V9 | Brauzer təhlükəsizlik header-lərinin olmaması | 🟢 Low | 3.7 | A05 Security Misconfiguration |
 
-### V1: SQL Injection · 🔴 Critical
+### V1: SQL Injection ilə autentifikasiyanın yan keçilməsi · 🔴 Critical
 
 **Nədir?** `handle` dəyəri SQL sorğusunun mətninə birbaşa yapışdırılır, ona görə istifadəçi sorğunun məntiqini dəyişə bilir.
 
@@ -149,7 +149,7 @@ Zəif versiya `302` qaytarır və `coordinator` panelini açır. Tək dırnaq `'
 
 **Təsir:** passphrase bilmədən istənilən rol ilə giriş və bazadan məlumat oxumaq mümkündür. **CWE-89.**
 
-### V2: Duzsuz SHA-1 hash · 🟠 High
+### V2: Passphrase-lərin duzsuz SHA-1 hash ilə saxlanması · 🟠 High
 
 **Nədir?** Passphrase-lər sürətli və duzsuz SHA-1 ilə saxlanılır.
 
@@ -162,7 +162,7 @@ mentor.quliyev   66c1558cfb7c539eb0dd37041beeca71e6b4472f
 
 **Təsir:** baza sızarsa, passphrase-lər offline çox sürətlə tapıla bilər. **CWE-916, CWE-759.**
 
-### V3: Cəhd limiti yoxdur · 🟠 High
+### V3: Brute-force / rate-limit qorunmasının olmaması · 🟠 High
 
 **Nədir?** `/portal/login` istənilən sayda cəhdi gecikmədən yoxlayır.
 
@@ -170,7 +170,7 @@ mentor.quliyev   66c1558cfb7c539eb0dd37041beeca71e6b4472f
 
 **Təsir:** zəif passphrase-lər avtomatik sınaqla tapıla bilər. **CWE-307.**
 
-### V4: Hesabların aşkarlanması · 🟡 Medium
+### V4: İstifadəçi hesablarının aşkarlanması (User Enumeration) · 🟡 Medium
 
 **Nədir?** Mövcud olmayan hesab və səhv passphrase üçün fərqli mesajlar qaytarılır.
 
@@ -183,7 +183,7 @@ coordinator     ->  Passphrase sehvdir
 
 **Təsir:** hücumçu real hesabların siyahısını toplayıb yalnız onlara hücum edə bilər. **CWE-204.**
 
-### V5: Reflected XSS · 🟡 Medium
+### V5: Reflected XSS: istifadəçi daxiletməsinin escape edilməməsi · 🟡 Medium
 
 **Nədir?** Uğursuz girişdən sonra yazılan `handle` səhifəyə `|safe` filtri ilə, yəni escape edilmədən qaytarılır.
 
@@ -191,7 +191,7 @@ coordinator     ->  Passphrase sehvdir
 
 **Təsir:** hücumçu gizli forma ilə qurbanın brauzerində kod işlədə bilər. Cookie-də `HttpOnly` olmadığı üçün sessiya da oğurlana bilər. **CWE-79.**
 
-### V6: Zəif sessiya idarəsi · 🟡 Medium
+### V6: Zəif sessiya idarəsi və cookie bayraqlarının olmaması · 🟡 Medium
 
 **Nədir?** Sessiya ilə bağlı dörd problem var:
 
@@ -209,7 +209,7 @@ Set-Cookie: portal_sid=offsite-planted-session-id; Path=/
 
 **Təsir:** hücumçu qurbanın sessiyasını ələ keçirə bilər. **CWE-384, CWE-340, CWE-1004, CWE-614.**
 
-### V7: Açıq yönləndirmə · 🟡 Medium
+### V7: Yoxlanılmayan next parametri ilə açıq yönləndirmə (Open Redirect) · 🟡 Medium
 
 **Nədir?** Girişdən sonra istifadəçi `next` sahəsindəki istənilən ünvana yönləndirilir.
 
@@ -221,7 +221,7 @@ next=https://example-offsite.invalid/collect  ->  Location: https://example-offs
 
 **Təsir:** istifadəçi real portalda giriş edib saxta sayta düşə bilər (phishing). **CWE-601.**
 
-### V8: Login CSRF · 🟢 Low
+### V8: Login CSRF (Origin yoxlamasının olmaması) · 🟢 Low
 
 **Nədir?** Login sorğusunun hansı saytdan gəldiyi yoxlanılmır.
 
@@ -229,7 +229,7 @@ next=https://example-offsite.invalid/collect  ->  Location: https://example-offs
 
 **Təsir:** qurban xəbəri olmadan hücumçunun hesabına daxil edilə və ora məlumat yaza bilər. **CWE-352.**
 
-### V9: Təhlükəsizlik header-ləri yoxdur · 🟢 Low
+### V9: Brauzer təhlükəsizlik header-lərinin olmaması · 🟢 Low
 
 **Nədir?** Cavablarda `Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` və `Cache-Control` yoxdur.
 
@@ -487,20 +487,19 @@ Sərt account lockout-dan fərqi: hədd daha yüksəkdir və pəncərə keçdikc
 
 `tests/run_full_audit.py` çıxışının qısaldılmış forması (tam mətn: `evidence/summary.txt`):
 
-```
-ID  Finding              Risk      Insecure App  Hardened App
-V1  SQL Injection        Critical  EXPLOITABLE   MITIGATED
-V2  Weak hashing         High      EXPLOITABLE   MITIGATED
-V3  No rate limiting     High      EXPLOITABLE   MITIGATED
-V4  User enumeration     Medium    EXPLOITABLE   MITIGATED
-V5  Reflected XSS        Medium    EXPLOITABLE   MITIGATED
-V6  Weak session         Medium    EXPLOITABLE   MITIGATED
-V7  Open redirect        Medium    EXPLOITABLE   MITIGATED
-V8  Login CSRF           Low       EXPLOITABLE   MITIGATED
-V9  Missing headers      Low       EXPLOITABLE   MITIGATED
+| ID | Zəiflik | Zəif versiya | Düzəldilmiş versiya |
+|---|---|---|---|
+| V1 | SQL Injection ilə autentifikasiyanın yan keçilməsi | EXPLOITABLE | MITIGATED |
+| V2 | Passphrase-lərin duzsuz SHA-1 hash ilə saxlanması | EXPLOITABLE | MITIGATED |
+| V3 | Brute-force / rate-limit qorunmasının olmaması | EXPLOITABLE | MITIGATED |
+| V4 | İstifadəçi hesablarının aşkarlanması (User Enumeration) | EXPLOITABLE | MITIGATED |
+| V5 | Reflected XSS: istifadəçi daxiletməsinin escape edilməməsi | EXPLOITABLE | MITIGATED |
+| V6 | Zəif sessiya idarəsi və cookie bayraqlarının olmaması | EXPLOITABLE | MITIGATED |
+| V7 | Yoxlanılmayan next parametri ilə açıq yönləndirmə (Open Redirect) | EXPLOITABLE | MITIGATED |
+| V8 | Login CSRF (Origin yoxlamasının olmaması) | EXPLOITABLE | MITIGATED |
+| V9 | Brauzer təhlükəsizlik header-lərinin olmaması | EXPLOITABLE | MITIGATED |
 
-test_insecure_flow.py: 13/13    test_hardened_flow.py: 18/18
-```
+Ayrı-ayrı testlər: `test_insecure_flow.py` 13/13, `test_hardened_flow.py` 18/18.
 
 ### Məhdudiyyətlər
 

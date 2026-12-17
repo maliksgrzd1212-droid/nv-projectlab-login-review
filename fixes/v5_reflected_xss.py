@@ -1,4 +1,4 @@
-"""V5 -- Reflected XSS (cehd edilen handle-in HTML-e echo olunmasi, CWE-79)."""
+"""V5 -- Reflected XSS: istifadəçi daxiletməsinin escape edilməməsi."""
 
 INSECURE_SNIPPET = '''
 # Shablonda:

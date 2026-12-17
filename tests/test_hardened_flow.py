@@ -16,7 +16,7 @@ from local_harness import EvidenceLog, spin_up  # noqa: E402
 
 
 def probe_v1_blocked(srv, log):
-    log.heading("V1 / FIX-1  SQL Injection artiq ishlemir")
+    log.heading("V1 / FIX-1  SQL Injection ilə autentifikasiyanın yan keçilməsi -- düzəldilib")
     payload = "nobody' UNION SELECT 'coordinator','x','coordinator' -- "
     reply = srv.attempt_login(payload, "x")
     log.write(reply.as_transcript())
@@ -25,7 +25,7 @@ def probe_v1_blocked(srv, log):
 
 
 def probe_v2_strong_hash(srv, log):
-    log.heading("V2 / FIX-2  Passphrase-ler scrypt (werkzeug.security) ile saxlanilir")
+    log.heading("V2 / FIX-2  Passphrase-lərin duzsuz SHA-1 hash ilə saxlanması -- düzəldilib")
     import sqlite3
     con = sqlite3.connect(srv.db_path)
     rows = dict(con.execute("SELECT handle, secret_hash FROM interns").fetchall())
@@ -37,7 +37,7 @@ def probe_v2_strong_hash(srv, log):
 
 
 def probe_v3_throttled(srv, log):
-    log.heading("V3 / FIX-3  Choxolchulu artan gecikme ishleyir (olchulmush suretle)")
+    log.heading("V3 / FIX-3  Brute-force / rate-limit qorunmasının olmaması -- düzəldilib")
     start = time.perf_counter()
     statuses = [srv.attempt_login("coordinator", "wrong-%d" % i).status for i in range(10)]
     elapsed = time.perf_counter() - start
@@ -73,7 +73,7 @@ def probe_v3_throttled(srv, log):
 
 
 def probe_v4_generic_notice(srv, log):
-    log.heading("V4 / FIX-4  Hesab movcudlugunun ifshasi baglanib")
+    log.heading("V4 / FIX-4  İstifadəçi hesablarının aşkarlanması (User Enumeration) -- düzəldilib")
     # "coordinator" evvelki V3 testinde artiq throttle edildiyi ucun burada
     # tezelikce sehv edilmemish "intern.07" hesabi isledilir (V3b-de ugurlu
     # girishden sonra onun sayghaci sifirlanib).
@@ -106,7 +106,7 @@ def probe_v4_generic_notice(srv, log):
 
 
 def probe_v5_xss_blocked(srv, log):
-    log.heading("V5 / FIX-5  Reflected XSS baglanib (avtomatik escape)")
+    log.heading("V5 / FIX-5  Reflected XSS: istifadəçi daxiletməsinin escape edilməməsi -- düzəldilib")
     payload = '<script>alert("nvpl-xss-poc")</script>'
     reply = srv.attempt_login(payload, "whatever-wrong")
     log.write(reply.as_transcript())
@@ -117,7 +117,7 @@ def probe_v5_xss_blocked(srv, log):
 
 
 def probe_v6_fixed(srv, log):
-    log.heading("V6 / FIX-6  Session fixation ve zeif token baglanib")
+    log.heading("V6 / FIX-6  Zəif sessiya idarəsi və cookie bayraqlarının olmaması -- düzəldilib")
     # Evvelki testlerde istifade olunmayan "mentor.aliyev" hesabi isledilir
     planted_sid = "offsite-planted-session-id"
     reply = srv.attempt_login("mentor.aliyev", "MentorKey77", cookies={"portal_sid": planted_sid})
@@ -134,7 +134,7 @@ def probe_v6_fixed(srv, log):
 
 
 def probe_v7_blocked(srv, log):
-    log.heading("V7 / FIX-7  Achiq yonlendirme baglanib")
+    log.heading("V7 / FIX-7  Yoxlanılmayan next parametri ilə açıq yönləndirmə (Open Redirect) -- düzəldilib")
     offsite = "https://example-offsite.invalid/collect?from=intern-portal"
     reply = srv.attempt_login("intern.07", "Welcome2024", next_url=offsite)
     log.write(reply.as_transcript())
@@ -149,7 +149,7 @@ def probe_v7_blocked(srv, log):
 
 
 def probe_v8_csrf_blocked(srv, log):
-    log.heading("V8 / FIX-8  Login CSRF baglanib (Origin yoxlamasi)")
+    log.heading("V8 / FIX-8  Login CSRF (Origin yoxlamasının olmaması) -- düzəldilib")
     reply = srv.attempt_login("coordinator", "Coord-2024!",
                               extra_headers={"Origin": "https://example-offsite.invalid"})
     log.write(reply.as_transcript())
@@ -158,7 +158,7 @@ def probe_v8_csrf_blocked(srv, log):
 
 
 def probe_v9_headers_present(srv, log):
-    log.heading("V9 / FIX-9  Tehlukesizlik basliqlari movcuddur")
+    log.heading("V9 / FIX-9  Brauzer təhlükəsizlik header-lərinin olmaması -- düzəldilib")
     reply = srv.request("GET", "/portal/login")
     log.write(reply.as_transcript())
     checks = {

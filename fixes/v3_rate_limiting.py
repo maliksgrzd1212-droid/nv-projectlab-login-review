@@ -1,4 +1,4 @@
-"""V3 -- Cehd meheduyyetinin (rate limiting / brute-force qorumasi) olmamasi.
+"""V3 -- Brute-force / rate-limit qorunmasının olmaması.
 
 Bu fayl eyni zamanda README-deki "Dushunme hissesi" sualinin (dequiqede
 1000 sehv cehdi) ishlek numunesidir. Tam sinif: app/intern_portal_hardened.py

@@ -4,7 +4,7 @@
   "vulnerabilities": [
     {
       "id": "V1",
-      "title": "SQL Injection ile autentifikasiyanin yan kechilmesi",
+      "title": "SQL Injection ilə autentifikasiyanın yan keçilməsi",
       "location": "POST /portal/login -- 'handle'",
       "cwe": "CWE-89",
       "severity": "Critical",
@@ -16,7 +16,7 @@
     },
     {
       "id": "V2",
-      "title": "Passphrase-lerin duzsuz SHA-1 ile saxlanmasi",
+      "title": "Passphrase-lərin duzsuz SHA-1 hash ilə saxlanması",
       "location": "interns.secret_hash (POST /portal/login, 'passphrase')",
       "cwe": "CWE-916, CWE-759",
       "severity": "High",
@@ -28,7 +28,7 @@
     },
     {
       "id": "V3",
-      "title": "Cehd meheduyyetinin (rate limiting) olmamasi",
+      "title": "Brute-force / rate-limit qorunmasının olmaması",
       "location": "POST /portal/login -- bütün endpoint",
       "cwe": "CWE-307",
       "severity": "High",
@@ -40,7 +40,7 @@
     },
     {
       "id": "V4",
-      "title": "Hesab movcudlugunun ifshasi (user enumeration)",
+      "title": "İstifadəçi hesablarının aşkarlanması (User Enumeration)",
       "location": "POST /portal/login -- bildirish metni",
       "cwe": "CWE-204",
       "severity": "Medium",
@@ -52,7 +52,7 @@
     },
     {
       "id": "V5",
-      "title": "Reflected XSS (cehd edilen handle-in HTML-e echo olunmasi)",
+      "title": "Reflected XSS: istifadəçi daxiletməsinin escape edilməməsi",
       "location": "POST /portal/login -- bildirish paneli ('attempted' sahesi)",
       "cwe": "CWE-79",
       "severity": "Medium",
@@ -64,7 +64,7 @@
     },
     {
       "id": "V6",
-      "title": "Zeif sessiya idaresi (fixation / teximinedilen id / cookie bayraqlari)",
+      "title": "Zəif sessiya idarəsi və cookie bayraqlarının olmaması",
       "location": "POST /portal/login, POST /portal/logout -- 'portal_sid' cookie",
       "cwe": "CWE-384, CWE-340, CWE-1004, CWE-614",
       "severity": "Medium",
@@ -76,7 +76,7 @@
     },
     {
       "id": "V7",
-      "title": "Achiq yonlendirme (open redirect) 'next' parametri ile",
+      "title": "Yoxlanılmayan next parametri ilə açıq yönləndirmə (Open Redirect)",
       "location": "POST /portal/login -- 'next' sahesi",
       "cwe": "CWE-601",
       "severity": "Medium",
@@ -88,7 +88,7 @@
     },
     {
       "id": "V8",
-      "title": "Login CSRF (Origin yoxlamasinin olmamasi)",
+      "title": "Login CSRF (Origin yoxlamasının olmaması)",
       "location": "POST /portal/login -- 'Origin' basligi yoxlanilmir",
       "cwe": "CWE-352",
       "severity": "Low",
@@ -100,7 +100,7 @@
     },
     {
       "id": "V9",
-      "title": "Tehlukesizlik header-lerinin chatishmazligi",
+      "title": "Brauzer təhlükəsizlik header-lərinin olmaması",
       "location": "Butun HTTP cavablari -- CSP/X-Frame-Options/X-Content-Type-Options",
       "cwe": "CWE-693, CWE-1021",
       "severity": "Low",

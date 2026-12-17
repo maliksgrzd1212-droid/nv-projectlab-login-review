@@ -134,7 +134,7 @@ def data_table(lines, styles):
         cells = [(row[col], "NVSans-Bold" if i == 0 else "NVSans") for i, row in enumerate(rows)]
         need.append(max(pdfmetrics.stringWidth(re.sub(r"[`*]", "", c), f, 8.5) for c, f in cells) + 14)
         floor.append(max(pdfmetrics.stringWidth(word, "NVMono" if "`" in c else f, 8.5)
-                         for c, f in cells for word in re.sub(r"[`*]", "", c).split() or [""]) + 14)
+                         for c, f in cells for word in re.sub(r"[`*]", "", c).split(" ") or [""]) + 14)
     # Her sutun evvelce en uzun sozu qeder yer alir, qalan en ehtiyaca gore bolunur
     spare = CONTENT_WIDTH - sum(floor)
     extra = [max(n - f, 1) for n, f in zip(need, floor)]

@@ -1,18 +1,18 @@
 
 === SUMMARY ===
-+----+--------------------------------------------------+----------+--------------+--------------+
-| ID | Finding                                          | Risk     | Insecure App | Hardened App |
-+----+--------------------------------------------------+----------+--------------+--------------+
-| V1 | SQL Injection ile autentifikasiyanin yan kechil… | Critical | EXPLOITABLE  | MITIGATED    |
-| V2 | Passphrase-lerin duzsuz SHA-1 ile saxlanmasi     | High     | EXPLOITABLE  | MITIGATED    |
-| V3 | Cehd meheduyyetinin (rate limiting) olmamasi     | High     | EXPLOITABLE  | MITIGATED    |
-| V4 | Hesab movcudlugunun ifshasi (user enumeration)   | Medium   | EXPLOITABLE  | MITIGATED    |
-| V5 | Reflected XSS (cehd edilen handle-in HTML-e ech… | Medium   | EXPLOITABLE  | MITIGATED    |
-| V6 | Zeif sessiya idaresi (fixation / teximinedilen … | Medium   | EXPLOITABLE  | MITIGATED    |
-| V7 | Achiq yonlendirme (open redirect) 'next' parame… | Medium   | EXPLOITABLE  | MITIGATED    |
-| V8 | Login CSRF (Origin yoxlamasinin olmamasi)        | Low      | EXPLOITABLE  | MITIGATED    |
-| V9 | Tehlukesizlik header-lerinin chatishmazligi      | Low      | EXPLOITABLE  | MITIGATED    |
-+----+--------------------------------------------------+----------+--------------+--------------+
++----+-------------------------------------------------------------------+----------+--------------+--------------+
+| ID | Finding                                                           | Risk     | Insecure App | Hardened App |
++----+-------------------------------------------------------------------+----------+--------------+--------------+
+| V1 | SQL Injection ilə autentifikasiyanın yan keçilməsi                | Critical | EXPLOITABLE  | MITIGATED    |
+| V2 | Passphrase-lərin duzsuz SHA-1 hash ilə saxlanması                 | High     | EXPLOITABLE  | MITIGATED    |
+| V3 | Brute-force / rate-limit qorunmasının olmaması                    | High     | EXPLOITABLE  | MITIGATED    |
+| V4 | İstifadəçi hesablarının aşkarlanması (User Enumeration)           | Medium   | EXPLOITABLE  | MITIGATED    |
+| V5 | Reflected XSS: istifadəçi daxiletməsinin escape edilməməsi        | Medium   | EXPLOITABLE  | MITIGATED    |
+| V6 | Zəif sessiya idarəsi və cookie bayraqlarının olmaması             | Medium   | EXPLOITABLE  | MITIGATED    |
+| V7 | Yoxlanılmayan next parametri ilə açıq yönləndirmə (Open Redirect) | Medium   | EXPLOITABLE  | MITIGATED    |
+| V8 | Login CSRF (Origin yoxlamasının olmaması)                         | Low      | EXPLOITABLE  | MITIGATED    |
+| V9 | Brauzer təhlükəsizlik header-lərinin olmaması                     | Low      | EXPLOITABLE  | MITIGATED    |
++----+-------------------------------------------------------------------+----------+--------------+--------------+
 
 Insecure build: 9/9 tapinti EXPLOITABLE kimi tesdiqlendi.
 Hardened build: 9/9 tapinti MITIGATED kimi tesdiqlendi.

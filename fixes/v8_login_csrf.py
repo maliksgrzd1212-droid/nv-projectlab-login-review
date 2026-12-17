@@ -1,4 +1,4 @@
-"""V8 -- Login CSRF (Origin / Sec-Fetch-Site yoxlamasinin olmamasi, CWE-352)."""
+"""V8 -- Login CSRF (Origin yoxlamasının olmaması)."""
 
 INSECURE_SNIPPET = '''
 @app.before_request

@@ -1,4 +1,4 @@
-"""V1 -- SQL Injection (POST /portal/login, 'handle')
+"""V1 -- SQL Injection ilə autentifikasiyanın yan keçilməsi (POST /portal/login, 'handle')
 
 Tam fayllar: app/intern_portal_insecure.py (zeif) ve
 app/intern_portal_hardened.py (duzeldilmish)."""

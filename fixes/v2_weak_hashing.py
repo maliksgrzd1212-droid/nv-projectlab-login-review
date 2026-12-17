@@ -1,4 +1,4 @@
-"""V2 -- Passphrase-lerin duzsuz SHA-1 ile saxlanmasi"""
+"""V2 -- Passphrase-lərin duzsuz SHA-1 hash ilə saxlanması."""
 
 INSECURE_SNIPPET = '''
 def _legacy_digest(text):

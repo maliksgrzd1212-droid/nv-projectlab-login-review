@@ -7,15 +7,24 @@ yalniz 127.0.0.1 / localhost uzerinde ishlemek ucun yazilib (`_guard_host`
 funksiyasi her sorguda bunu teyid edir).
 
 Bu buildde DOQQUZ zeiflik qesden saxlanilib (V1..V9, bax README.md):
-  V1  SQL Injection               -> /portal/login, 'handle' sahesi
-  V2  Duzsuz SHA-1 hash           -> interns.secret_hash
-  V3  Cehd meheduyyeti yoxdur     -> /portal/login
-  V4  Hesab movcudlugunun ifshasi -> fergli xeta metnleri
-  V5  Reflected XSS               -> bildirish panelinde 'attempted' echo-su
-  V6  Zeif sessiya (fixation + teximinedilen id + bayraqsiz cookie)
-  V7  Achiq yonlendirme (open redirect) -> /portal/login?next=...
-  V8  Login CSRF (Origin basligi yoxlanilmir)
-  V9  Tehlukesizlik header-lerinin chatishmazligi (CSP/X-Frame-Options yoxdur)
+  V1  SQL Injection ilə autentifikasiyanın yan keçilməsi
+        -> /portal/login, 'handle' sahəsi
+  V2  Passphrase-lərin duzsuz SHA-1 hash ilə saxlanması
+        -> interns.secret_hash
+  V3  Brute-force / rate-limit qorunmasının olmaması
+        -> /portal/login
+  V4  İstifadəçi hesablarının aşkarlanması (User Enumeration)
+        -> fərqli xəta mətnləri
+  V5  Reflected XSS: istifadəçi daxiletməsinin escape edilməməsi
+        -> bildiriş panelində 'attempted'
+  V6  Zəif sessiya idarəsi və cookie bayraqlarının olmaması
+        -> portal_sid cookie
+  V7  Yoxlanılmayan next parametri ilə açıq yönləndirmə (Open Redirect)
+        -> /portal/login, 'next' sahəsi
+  V8  Login CSRF (Origin yoxlamasının olmaması)
+        -> POST /portal/login
+  V9  Brauzer təhlükəsizlik header-lərinin olmaması
+        -> bütün HTTP cavabları
 """
 import argparse
 import hashlib

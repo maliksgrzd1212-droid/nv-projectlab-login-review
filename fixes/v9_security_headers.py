@@ -1,4 +1,4 @@
-"""V9 -- Tehlukesizlik header-lerinin chatishmazligi (CWE-693, CWE-1021)."""
+"""V9 -- Brauzer təhlükəsizlik header-lərinin olmaması."""
 
 INSECURE_SNIPPET = '''
 # Insecure build-de HECH BIR `after_request` hook-u yoxdur --

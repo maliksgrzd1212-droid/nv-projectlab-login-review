@@ -1,4 +1,4 @@
-"""V6 -- Zeif sessiya idaresi (fixation, teximinedilen id, cookie bayraqlari)."""
+"""V6 -- Zəif sessiya idarəsi və cookie bayraqlarının olmaması."""
 
 INSECURE_SNIPPET = '''
 sequence_box = {"next": 7000}   # ardicil, teximinedilen

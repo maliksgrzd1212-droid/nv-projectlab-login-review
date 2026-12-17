@@ -23,7 +23,7 @@ def sha1_hex(text):
 
 
 def probe_v1_sql_injection(srv, log):
-    log.heading("V1  SQL Injection (POST /portal/login, handle)")
+    log.heading("V1  SQL Injection ilə autentifikasiyanın yan keçilməsi")
     broken = srv.attempt_login("o'", "whatever")
     log.write(broken.as_transcript())
     log.assert_case("V1", "Tek dirnaq daxili sorgu xetasi yaradir",
@@ -38,7 +38,7 @@ def probe_v1_sql_injection(srv, log):
 
 
 def probe_v2_weak_hashing(srv, log):
-    log.heading("V2  Duzsuz SHA-1 ile passphrase saxlanmasi")
+    log.heading("V2  Passphrase-lərin duzsuz SHA-1 hash ilə saxlanması")
     import sqlite3
     con = sqlite3.connect(srv.db_path)
     rows = con.execute("SELECT handle, secret_hash FROM interns ORDER BY id").fetchall()
@@ -53,7 +53,7 @@ def probe_v2_weak_hashing(srv, log):
 
 
 def probe_v3_no_throttle(srv, log):
-    log.heading("V3  Cehd meheduyyeti yoxdur (olchulmush suretle)")
+    log.heading("V3  Brute-force / rate-limit qorunmasının olmaması")
     start = time.perf_counter()
     statuses = [srv.attempt_login("coordinator", "wrong-%d" % i).status for i in range(25)]
     elapsed = time.perf_counter() - start
@@ -65,7 +65,7 @@ def probe_v3_no_throttle(srv, log):
 
 
 def probe_v4_enumeration(srv, log):
-    log.heading("V4  Hesab movcudlugunun ifshasi")
+    log.heading("V4  İstifadəçi hesablarının aşkarlanması (User Enumeration)")
     unknown = srv.attempt_login("no-such-handle", "whatever-wrong")
     known = srv.attempt_login("coordinator", "whatever-wrong")
     log.write("Movcud olmayan handle -> " + repr(unknown.notice_text()))
@@ -92,7 +92,7 @@ def probe_v4_enumeration(srv, log):
 
 
 def probe_v5_reflected_xss(srv, log):
-    log.heading("V5  Reflected XSS ('attempted' echo-su)")
+    log.heading("V5  Reflected XSS: istifadəçi daxiletməsinin escape edilməməsi")
     # Tek dirnaq V1-deki SQL xetasini (500) yaradardi, ona gore qosha dirnaq
     payload = '<script>alert("nvpl-xss-poc")</script>'
     reply = srv.attempt_login(payload, "whatever-wrong")
@@ -102,7 +102,7 @@ def probe_v5_reflected_xss(srv, log):
 
 
 def probe_v6_session_weakness(srv, log):
-    log.heading("V6  Zeif sessiya idaresi")
+    log.heading("V6  Zəif sessiya idarəsi və cookie bayraqlarının olmaması")
     planted_sid = "offsite-planted-session-id"
     reply = srv.attempt_login("coordinator", "Coord-2024!", cookies={"portal_sid": planted_sid})
     log.write(reply.as_transcript())
@@ -117,7 +117,7 @@ def probe_v6_session_weakness(srv, log):
 
 
 def probe_v7_open_redirect(srv, log):
-    log.heading("V7  Achiq yonlendirme ('next' parametri)")
+    log.heading("V7  Yoxlanılmayan next parametri ilə açıq yönləndirmə (Open Redirect)")
     offsite = "https://example-offsite.invalid/collect?from=intern-portal"
     reply = srv.attempt_login("coordinator", "Coord-2024!", next_url=offsite)
     log.write(reply.as_transcript())
@@ -126,7 +126,7 @@ def probe_v7_open_redirect(srv, log):
 
 
 def probe_v8_login_csrf(srv, log):
-    log.heading("V8  Login CSRF (Origin basligi yoxlanilmir)")
+    log.heading("V8  Login CSRF (Origin yoxlamasının olmaması)")
     reply = srv.attempt_login("coordinator", "Coord-2024!",
                               extra_headers={"Origin": "https://example-offsite.invalid"})
     log.write(reply.as_transcript())
@@ -135,7 +135,7 @@ def probe_v8_login_csrf(srv, log):
 
 
 def probe_v9_missing_headers(srv, log):
-    log.heading("V9  Tehlukesizlik header-lerinin chatishmazligi")
+    log.heading("V9  Brauzer təhlükəsizlik header-lərinin olmaması")
     reply = srv.request("GET", "/portal/login")
     log.write(reply.as_transcript())
     missing = [h for h in ("X-Frame-Options", "Content-Security-Policy",

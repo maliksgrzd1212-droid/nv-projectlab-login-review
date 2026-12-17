@@ -64,8 +64,8 @@ def print_summary(insecure_status, hardened_status):
 
     headers = ("ID", "Finding", "Risk", "Insecure App", "Hardened App")
     widths = [max(len(headers[i]), max(len(str(r[i])) for r in rows)) for i in range(5)]
-    # "Finding" sutunu chox uzun ola biler -- 48 simvolla mehdudlashdiririk
-    widths[1] = min(widths[1], 48)
+    # "Finding" sutunu chox uzun ola biler -- 72 simvolla mehdudlashdiririk
+    widths[1] = min(widths[1], 72)
 
     def clip(text, width):
         text = str(text)

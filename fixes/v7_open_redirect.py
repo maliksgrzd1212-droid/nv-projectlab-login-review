@@ -1,4 +1,4 @@
-"""V7 -- Achiq yonlendirme (open redirect) 'next' parametri ile (CWE-601)."""
+"""V7 -- Yoxlanılmayan next parametri ilə açıq yönləndirmə (Open Redirect)."""
 
 INSECURE_SNIPPET = '''
 # `next` parametri hech bir yoxlama olmadan Location-a qoyulur

@@ -1,4 +1,4 @@
-"""V4 -- Hesab movcudlugunun ifshasi (account/user enumeration)"""
+"""V4 -- İstifadəçi hesablarının aşkarlanması (User Enumeration)."""
 
 INSECURE_SNIPPET = '''
 if row is None:
